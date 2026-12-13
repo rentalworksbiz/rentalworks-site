@@ -156,7 +156,21 @@ input,textarea,select,[contenteditable="true"],[contenteditable=""]{-webkit-user
 img,svg,a{-webkit-user-drag:none;-moz-user-drag:none;-o-user-drag:none;user-drag:none}
 </style>
 <script id="rw-no-drag-js">
-(function(){document.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]'))return;e.preventDefault();},{passive:false});})();
+(function(){
+var E='input,textarea,select,[contenteditable="true"]';
+function inEdit(t){return !!(t&&t.closest&&t.closest(E));}
+['dragstart','selectstart','contextmenu','copy','cut'].forEach(function(n){
+  document.addEventListener(n,function(e){if(inEdit(e.target))return;e.preventDefault();},true);
+});
+document.addEventListener('keydown',function(e){
+  var k=e.key||'',key=k.length===1?k.toLowerCase():k,alt=!!e.altKey,shift=!!e.shiftKey;
+  var mod=(e.ctrlKey||e.metaKey)&&!alt;
+  var devtools=(shift&&mod&&(key==='i'||key==='j'||key==='c'))||(e.metaKey&&alt&&(key==='i'||key==='j'||key==='c'));
+  var viewsrc=(mod&&!shift&&(key==='u'||key==='s'))||(e.metaKey&&alt&&key==='u');
+  if(key==='F12'||devtools||viewsrc){e.preventDefault();e.stopPropagation();return;}
+  if(mod&&!shift&&(key==='c'||key==='a')&&!inEdit(e.target)){e.preventDefault();e.stopPropagation();}
+},true);
+})();
 </script>
 </head>
 <body>
