@@ -150,7 +150,15 @@ dialog[open]{animation:rw27-modal-in .25s cubic-bezier(.2,.7,.2,1) both}dialog[o
 .rw25-social .rw25-kakao .rw-kakao-symbol{width:44px;height:44px;display:block;flex:none;transform:none}
 #rw25Contact .rw25-channel-icon.kakao .rw-kakao-symbol{width:40px;height:40px;display:block;transform:none}
 .rw25-social .rw26-blog .rw26-blog-text{width:auto;min-width:0;height:auto;background:transparent;border-radius:0;padding:0;transform:none;font-size:14px;line-height:1}
-</style></head>
+</style><style id="rw-no-drag">
+html,body,body *{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable="true"],[contenteditable=""]{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,svg,a{-webkit-user-drag:none;-moz-user-drag:none;-o-user-drag:none;user-drag:none}
+</style>
+<script id="rw-no-drag-js">
+(function(){document.addEventListener('dragstart',function(e){var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]'))return;e.preventDefault();},{passive:false});})();
+</script>
+</head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a><div aria-hidden="true" class="progress" id="progress"></div>
 <header class="site-header" id="header"><div class="wrap nav"><a aria-label="렌탈워크스 홈" class="brand" href="#top"><span aria-hidden="true" class="brand-mark"><svg fill="none" viewbox="0 0 32 32"><path d="M5 9h11l-4 7H5l5 8h7l10-16h-8l-9 16" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"></path></svg></span><span>렌탈워크스<small>RENTAL WORKS</small></span></a><nav aria-label="주 메뉴" class="navlinks"><a href="#equipment">장비 찾기</a><a href="#planner">렌탈료 계산</a><a href="partner.html">공급사 제휴</a><a href="notebook.html">렌탈 가이드</a><a href="projects.html">설치 사례</a></nav><div class="nav-right"><button class="btn small" data-start="buyer">상담 문의 <span class="arrow">↗</span></button><button aria-controls="mobileNav" aria-expanded="false" aria-label="메뉴 열기" class="menu-toggle" id="menuToggle">☰</button></div></div><nav aria-label="모바일 메뉴" class="mobile-nav" id="mobileNav"><a href="#equipment">장비 찾기</a><a href="#planner">렌탈료 계산</a><a href="partner.html">공급사 제휴</a><a href="notebook.html">렌탈 가이드</a><a href="#faq">자주 묻는 질문</a><a href="projects.html">설치 사례</a></nav></header>
